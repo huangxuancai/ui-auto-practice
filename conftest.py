@@ -1,0 +1,27 @@
+r"""conftest.py —— W7 Day1 的共用夹具。
+
+两件事：
+1. TEMP/TMP 指到仓库里的 .tmp（本机 AppData\Local\Temp 对 Playwright 的 driver 是 EPERM，
+   不指过来 browser.launch 会报 mkdtemp EPERM）。
+2. home 夹具：用 pytest-playwright 提供的 page 打开 mock_site/index.html（file:// 地址）。
+"""
+
+import os
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent
+TMP_DIR = ROOT / ".tmp"
+TMP_DIR.mkdir(exist_ok=True)
+os.environ["TEMP"] = str(TMP_DIR)
+os.environ["TMP"] = str(TMP_DIR)
+
+HOME_URL = (ROOT / "mock_site" / "index.html").resolve().as_uri()
+
+
+@pytest.fixture
+def home(page):
+    """打开本地 ShopLite 商品列表页，返回 page 对象。"""
+    page.goto(HOME_URL)
+    return page
