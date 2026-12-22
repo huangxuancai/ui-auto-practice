@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>ShopLite · 交互练习</title>
+</head>
+<body>
+  <h1>ShopLite 交互练习</h1>
+
+  <section id="click-section">
+    <h2>点击</h2>
+    <button id="toggle-btn" type="button">展开提示</button>
+    <p id="click-result" hidden>点击成功</p>
+  </section>
+
+  <section id="fill-section">
+    <h2>输入</h2>
+    <label for="keyword">搜索商品</label>
+    <input id="keyword" placeholder="输入商品名">
+    <button id="echo-btn" type="button">回显</button>
+    <p id="echo-result">还没搜索</p>
+  </section>
+
+  <section id="select-section">
+    <h2>下拉</h2>
+    <label for="category">分类</label>
+    <select id="category">
+      <option value="">请选择</option>
+      <option value="books">图书</option>
+      <option value="digital">数码</option>
+      <option value="food">食品</option>
+    </select>
+    <p id="select-result">未选择</p>
+  </section>
+
+  <section id="iframe-section">
+    <h2>iframe</h2>
+    <iframe id="preview-frame" title="预览" src="frame.html" width="360" height="120"></iframe>
+  </section>
+
+  <section id="popup-section">
+    <h2>多窗口</h2>
+    <a id="open-popup" href="popup.html" target="_blank" rel="noopener">在新窗口打开</a>
+  </section>
+
+  <script>
+    const toggleBtn = document.getElementById('toggle-btn');
+    const clickResult = document.getElementById('click-result');
+    toggleBtn.addEventListener('click', () => {
+      clickResult.hidden = !clickResult.hidden;
+      toggleBtn.textContent = clickResult.hidden ? '展开提示' : '收起提示';
+    });
+
+    document.getElementById('echo-btn').addEventListener('click', () => {
+      const value = document.getElementById('keyword').value;
+      document.getElementById('echo-result').textContent = '你输入了：' + value;
+    });
+
+    document.getElementById('category').addEventListener('change', (e) => {
+      document.getElementById('select-result').textContent = '选中的值：' + e.target.value;
+    });
+  </script>
+</body>
+</html>

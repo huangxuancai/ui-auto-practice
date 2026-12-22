@@ -1,0 +1,1 @@
+# 这个文件让 .tmp/ 目录在仓库里一直存在；Playwright 的 TEMP 指向它，目录不存在会 ENOENT。
