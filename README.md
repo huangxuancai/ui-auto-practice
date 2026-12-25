@@ -2,14 +2,18 @@
 
 W7（2026-12-21 - 12-27）的 Playwright UI 自动化练习仓库。
 
-## W7 Day1–Day2 有什么
+## W7 Day1–Day4 有什么
 
 | 文件 | 是什么 |
 |---|---|
 | `mock_site/index.html` | 本地被测页 ShopLite（商品列表，file:// 打开；搜索框带 label 供 get_by_label 练习） |
+| `mock_site/day3.html` · `frame.html` · `popup.html` | D3 交互练习页（点击/输入/下拉/iframe 里的页面/新窗口） |
+| `mock_site/day4.html` | D4 等待与断言练习页（点击后 800ms 才「加载完成」） |
 | `tests/test_w7d1_locator.py` | 10 条 CSS 定位用例（主实验） |
 | `labs/code_tasks/my_first.py` | **D1 自己从零手写的 26 行脚本**（三层对象 + CSS 选择器 + 读值 + strict mode） |
 | `labs/code_tasks/my_day2_locators.py` | **D2 自己手写的 25 行脚本**（XPath + get_by_role / label / placeholder / text / testid） |
+| `labs/code_tasks/my_day3_actions.py` | **D3 自己手写的 29 行脚本**（click / fill / select_option / frame_locator / expect_popup） |
+| `labs/code_tasks/my_day4_expect.py` | **D4 自己手写的 26 行脚本**（expect 断言 + 自动等待） |
 | `labs/code_tasks/t01_first_script.py` … `t06_filter.py` | 备用挖空练习 |
 | `labs/answers/` | 参考答案（封存：你交卷、我 review 过才看） |
 | `conftest.py` | `home` 夹具（page.goto）+ TEMP/TMP 指到 `.tmp` |

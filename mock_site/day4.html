@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>ShopLite · 等待与断言</title>
+</head>
+<body>
+  <h1>ShopLite 等待与断言</h1>
+
+  <button id="load-btn" type="button">加载数据</button>
+
+  <p id="status" data-state="waiting">加载中...</p>
+
+  <div id="data-panel" hidden>
+    <h2>商品列表</h2>
+    <ul id="loaded-list">
+      <li class="loaded-item">机械键盘</li>
+      <li class="loaded-item">无线鼠标</li>
+      <li class="loaded-item">显示器</li>
+    </ul>
+  </div>
+
+  <script>
+    document.getElementById('load-btn').addEventListener('click', () => {
+      setTimeout(() => {
+        const status = document.getElementById('status');
+        status.textContent = '加载完成';
+        status.setAttribute('data-state', 'ready');
+        document.getElementById('data-panel').hidden = false;
+      }, 800);
+    });
+  </script>
+</body>
+</html>
