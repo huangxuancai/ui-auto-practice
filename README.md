@@ -2,7 +2,7 @@
 
 W7（2026-12-21 - 12-27）的 Playwright UI 自动化练习仓库。
 
-## W7 Day1–Day4 有什么
+## W7 Day1–Day5 有什么
 
 | 文件 | 是什么 |
 |---|---|
@@ -14,6 +14,8 @@ W7（2026-12-21 - 12-27）的 Playwright UI 自动化练习仓库。
 | `labs/code_tasks/my_day2_locators.py` | **D2 自己手写的 25 行脚本**（XPath + get_by_role / label / placeholder / text / testid） |
 | `labs/code_tasks/my_day3_actions.py` | **D3 自己手写的 29 行脚本**（click / fill / select_option / frame_locator / expect_popup） |
 | `labs/code_tasks/my_day4_expect.py` | **D4 自己手写的 26 行脚本**（expect 断言 + 自动等待） |
+| `labs/code_tasks/my_day5_capture.py` | **D5 自己手写的 28 行脚本**（截图 / 录屏 / trace） |
+| `artifacts/w7d5/` | D5 产物：before.png / after.png / panel.png、trace.zip、videos/page@*.webm |
 | `labs/code_tasks/t01_first_script.py` … `t06_filter.py` | 备用挖空练习 |
 | `labs/answers/` | 参考答案（封存：你交卷、我 review 过才看） |
 | `conftest.py` | `home` 夹具（page.goto）+ TEMP/TMP 指到 `.tmp` |
