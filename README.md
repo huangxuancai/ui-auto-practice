@@ -42,10 +42,14 @@ W7 的练习脚本保留在 `labs/`、`tests/`；项目 2 在仓库根目录按�
 | `config/config.yaml` | 环境配置：`base_url`、`timeout` |
 | `conftest.py` | `config` fixture（session 级，`yaml.safe_load` 读配置） |
 | `testcases/test_login_smoke.py` | 第一条冒烟用例：打开 saucedemo 登录页，断言标题 `Swag Labs` |
+| `testcases/test_login.py` | 数据驱动登录：`test_login_success`（valid 1 条）+ `test_login_failure`（invalid 3 条），YAML + parametrize |
+| `data/users.yaml` | 登录数据：valid 1 条 + invalid 3 条（错误密码 / 空用户名 / locked_out_user） |
 | `pytest.ini` | `testpaths = testcases`；注册 `smoke` marker |
-| `data/`、`pages/` | 后续：测试数据、Page Object |
+| `pages/` | 后续：Page Object |
 
-W8 Day1 验收：`pytest -m smoke` → **1 passed in 2.88s**
+验收：
+- W8 Day1：`pytest -m smoke` → **1 passed in 2.88s**
+- W8 Day2：`pytest` → **5 passed in 45.41s**（冒烟 1 + 成功 1 + 失败 3）
 
 ## 环境
 
