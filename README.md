@@ -28,9 +28,24 @@ W7（2026-12-21 - 12-27）的 Playwright UI 自动化练习仓库。
 
 ```powershell
 cd C:\Users\-\Desktop\project_UI-Auto-Practice_20251221_v1.0
-..\study_Python-Basics_20251108_v1.0\python-basics\venv\Scripts\python.exe -m pytest
-# 10 passed in 2.71s
+..\study_Python-Basics_20251108_v1.0\python-basics\venv\Scripts\python.exe -m pytest -m smoke
+# 1 passed
+# W7 旧用例： pytest tests/
 ```
+
+## 项目 2 · W8 起（Web UI 自动化框架）
+
+W7 的练习脚本保留在 `labs/`、`tests/`；项目 2 在仓库根目录按框架分层：
+
+| 文件 | 作用 |
+|---|---|
+| `config/config.yaml` | 环境配置：`base_url`、`timeout` |
+| `conftest.py` | `config` fixture（session 级，`yaml.safe_load` 读配置） |
+| `testcases/test_login_smoke.py` | 第一条冒烟用例：打开 saucedemo 登录页，断言标题 `Swag Labs` |
+| `pytest.ini` | `testpaths = testcases`；注册 `smoke` marker |
+| `data/`、`pages/` | 后续：测试数据、Page Object |
+
+W8 Day1 验收：`pytest -m smoke` → **1 passed in 2.88s**
 
 ## 环境
 

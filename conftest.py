@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 
 import pytest
+import yaml
 
 ROOT = Path(__file__).resolve().parent
 TMP_DIR = ROOT / ".tmp"
@@ -25,3 +26,8 @@ def home(page):
     """打开本地 ShopLite 商品列表页，返回 page 对象。"""
     page.goto(HOME_URL)
     return page
+
+@pytest.fixture(scope="session")
+def config():
+    with open(ROOT / "config" / "config.yaml",encoding="utf-8") as f:
+        return yaml.safe_load(f)
