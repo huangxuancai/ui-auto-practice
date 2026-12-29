@@ -7,12 +7,15 @@ r"""conftest.py —— W7 Day1 的共用夹具。
 """
 
 import os
+from datetime import datetime
 from pathlib import Path
 
 import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parent
+SCREENSHOTS = ROOT / "screenshots"
+SCREENSHOTS.mkdir(exist_ok=True)
 TMP_DIR = ROOT / ".tmp"
 TMP_DIR.mkdir(exist_ok=True)
 os.environ["TEMP"] = str(TMP_DIR)
@@ -31,3 +34,15 @@ def home(page):
 def config():
     with open(ROOT / "config" / "config.yaml",encoding="utf-8") as f:
         return yaml.safe_load(f)
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item,call):
+    outcome=yield
+    report = outcome.get_result()
+    if report.when  == "call" and report.failed is True:
+        page = item.funcargs.get("page")
+        if page:
+            safe_name=item.name.replace("[","_").replace("]","").replace("/","_")
+            stamp=datetime.now().strftime("%Y%m%d-%H%M%S")
+            shot_path = SCREENSHOTS / f"{safe_name}_{stamp}.png"
+            page.screenshot(path=str(shot_path))

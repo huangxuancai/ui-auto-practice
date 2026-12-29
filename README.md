@@ -40,16 +40,19 @@ W7 的练习脚本保留在 `labs/`、`tests/`；项目 2 在仓库根目录按�
 | 文件 | 作用 |
 |---|---|
 | `config/config.yaml` | 环境配置：`base_url`、`timeout` |
-| `conftest.py` | `config` fixture（session 级，`yaml.safe_load` 读配置） |
+| `conftest.py` | `config` fixture（session 级，`yaml.safe_load` 读配置）+ `pytest_runtest_makereport` hook（失败自动截图） |
 | `testcases/test_login_smoke.py` | 第一条冒烟用例：打开 saucedemo 登录页，断言标题 `Swag Labs` |
 | `testcases/test_login.py` | 数据驱动登录：`test_login_success`（valid 1 条）+ `test_login_failure`（invalid 3 条），YAML + parametrize |
 | `data/users.yaml` | 登录数据：valid 1 条 + invalid 3 条（错误密码 / 空用户名 / locked_out_user） |
+| `demos/test_fail_demo.py` | 故意失败的演示用例（不在 testpaths 内，显式 `pytest demos/test_fail_demo.py` 跑） |
+| `screenshots/` | 失败自动截图：`用例名_时间戳.png`（例 `test_fail_demo_chromium_20261229-193148.png`） |
 | `pytest.ini` | `testpaths = testcases`；注册 `smoke` marker |
 | `pages/` | 后续：Page Object |
 
 验收：
 - W8 Day1：`pytest -m smoke` → **1 passed in 2.88s**
-- W8 Day2：`pytest` → **5 passed in 45.41s**（冒烟 1 + 成功 1 + 失败 3）
+- W8 Day2：`pytest` → **5 passed**（冒烟 1 + 成功 1 + 失败 3）
+- W8 Day3：`pytest demos/test_fail_demo.py` → **1 failed** 且 `screenshots/` 生成截图；`pytest` → **5 passed**
 
 ## 环境
 
