@@ -42,19 +42,22 @@ W7 的练习脚本保留在 `labs/`、`tests/`；项目 2 在仓库根目录按�
 | `config/config.yaml` | 环境配置：`base_url`、`timeout` |
 | `conftest.py` | `config` fixture（session 级，`yaml.safe_load` 读配置）+ `pytest_runtest_makereport` hook（失败自动截图） |
 | `testcases/test_login_smoke.py` | 第一条冒烟用例：打开 saucedemo 登录页，断言标题 `Swag Labs` |
-| `testcases/test_login.py` | 数据驱动登录：`test_login_success`（valid 1 条）+ `test_login_failure`（invalid 3 条），YAML + parametrize |
+| `testcases/test_login.py` | 数据驱动登录：`test_login_success`（valid 1 条）+ `test_login_failure`（invalid 3 条），YAML + parametrize；用例调用 `LoginPage` 的 `login()` / `open()` + `submit()` |
 | `testcases/test_cart.py` | 购物车 E2E：`login` 辅助函数 + `test_cart_e2e`（登录 → 加购 Backpack → 进购物车 → 断言商品名/数量/价格） |
 | `data/users.yaml` | 登录数据：valid 1 条 + invalid 3 条（错误密码 / 空用户名 / locked_out_user） |
 | `demos/test_fail_demo.py` | 故意失败的演示用例（不在 testpaths 内，显式 `pytest demos/test_fail_demo.py` 跑） |
 | `screenshots/` | 失败自动截图：`用例名_时间戳.png`（例 `test_fail_demo_chromium_20261229-193148.png`） |
 | `pytest.ini` | `testpaths = testcases`；注册 `smoke` marker |
-| `pages/` | 后续：Page Object |
+| `pages/__init__.py` | 标记 `pages/` 为 Python 包 |
+| `pages/base_page.py` | `BasePage` 基类：`__init__` 存 `self.page`；`navigate / click / fill / screenshot` 通用动作 |
+| `pages/login_page.py` | `LoginPage(BasePage)`：4 个定位器属性 + `open() / submit() / login()` |
 
 验收：
 - W8 Day1：`pytest -m smoke` → **1 passed in 2.88s**
 - W8 Day2：`pytest` → **5 passed**（冒烟 1 + 成功 1 + 失败 3）
 - W8 Day3：`pytest demos/test_fail_demo.py` → **1 failed** 且 `screenshots/` 生成截图；`pytest` → **5 passed**
 - W8 Day4：`pytest` → **6 passed**（新增 `test_cart_e2e` 购物车 E2E）
+- W8 Day5：Page Object 改造一（BasePage + LoginPage，`test_login.py` 改用页面对象）→ **6 passed**
 
 ## 环境
 
