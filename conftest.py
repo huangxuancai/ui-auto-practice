@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 import yaml
+from playwright.sync_api import expect
 
 ROOT = Path(__file__).resolve().parent
 SCREENSHOTS = ROOT / "screenshots"
@@ -32,8 +33,11 @@ def home(page):
 
 @pytest.fixture(scope="session")
 def config():
-    with open(ROOT / "config" / "config.yaml",encoding="utf-8") as f:
-        return yaml.safe_load(f)
+    with open(ROOT / "config" / "config.yaml", encoding="utf-8") as f:
+        cfg = yaml.safe_load(f)
+    # 把配置里的 timeout（毫秒）设为 expect 断言的等待上限，外部练习站慢时避免 5s 假失败
+    expect.set_options(timeout=cfg["timeout"])
+    return cfg
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item,call):
